@@ -1,7 +1,7 @@
 ﻿    public class TraySlot
     {
         public required NotifyIcon TrayIcon { get; init; }
-        public Workspace? Workspace { get; set; }
+        public bool IsFocused { get; set; } = false;
     }
 
     public class Workspace
