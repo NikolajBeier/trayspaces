@@ -43,12 +43,11 @@ public class Startup
     })
     .Build();
 
+        _ = host.RunAsync();
+
         host.Services.GetRequiredService<AppLifetimeManager>();
 
-
-        var _ = host.RunAsync();
-
-        Application.Run();
+        Application.Run(new ApplicationContext());
 
         host.StopAsync().GetAwaiter().GetResult();
 

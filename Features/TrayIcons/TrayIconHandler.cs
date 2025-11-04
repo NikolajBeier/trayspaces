@@ -1,6 +1,7 @@
 namespace TrayIcons;
 
 using Microsoft.Extensions.Logging;
+using System.Runtime.InteropServices;
 using TraySpaces.Interfaces;
 using TraySpaces.Shared.Models;
 using WorkspaceTrayManager.Interfaces;
@@ -155,16 +156,21 @@ public class TrayIconHandler : ITrayIconHandler
     }
 
     var hIcon = bmp.GetHicon();
-    return Icon.FromHandle(hIcon);
+    var icon = Icon.FromHandle(hIcon).Clone();
+
+    DestroyIcon(hIcon);
+    return (Icon)icon;
   }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool DestroyIcon(IntPtr hIcon);
 
   private void ShowAllIcons()
     {
         _allVisible = !_allVisible;
-        foreach (var item in TraySlots)
+        foreach (var item in TraySlots.Values)
         {
-            if (item.Value.TrayIcon.Visible == !_allVisible)
-                item.Value.TrayIcon.Visible = _allVisible;
+            item.TrayIcon.Visible = _allVisible;
         }
 
         if(!_allVisible)
